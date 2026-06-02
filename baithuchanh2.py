@@ -1,4 +1,5 @@
 
+
 Playlist = []
 while True:
     choice = input("""
@@ -9,7 +10,9 @@ while True:
 4. Sắp xếp và trích xuất danh sách
 5. Thoát chương trình
 =========================================
-Nhập lựa chọn của bạn: """)
+Nhập lựa chọn của bạn:
+
+""")
     match (choice):
         case '1':
             while True:
@@ -18,9 +21,10 @@ Nhập lựa chọn của bạn: """)
 1. Thêm vào cuối danh sách
 2. Chèn vào vị trí cụ thể
 ---------------------------------
-Nhập Lựa chọn: """)
-            
-            
+Nhập Lựa chọn:
+""")
+
+
                 match choice1:
                     case '1':
                         name_music_new = input('Nhập tên bài hát:')
@@ -40,11 +44,58 @@ Nhập Lựa chọn: """)
                         break
                     case _ :
                         print('Không hợp lệ vui lòng nhập lại')
-                        
+        case '2':
+            print('--- DANH SÁCH PHÁT ---')
+            for index, value in enumerate(Playlist):
+                print(f'{index+1}. {value}')
+
+            print(f'\nTổng số bài hát: {len(Playlist)}')
+        case '3':
+            while True:
+                choice = input("""
+                    --- XÓA BÀI HÁT ---
+                    1. Xóa theo tên bài hát
+                    2. Xóa theo số thứ tự
+                    Nhập lựa chọn: """)
+                if choice == '1':
+                    name = input('Nhập vào tên bài hát cần xóa: ')
+                    Playlist.remove(name)
+                    print(f'Đã xóa bài  hát {name} khỏi danh sách')
+                    break
+                elif choice == '2':
+                    index = int(input("Nhập vào số thứ tự bài hát cần xóa: "))
+                    Playlist.pop(index)
+                    print(f'Đã xóa bài hát vị trí {index} khỏi danh sách')
+                    break
+                else:
+                    print('Lựa chọn không hợp lệ!')
+                    continue
+        case "4":
+            if (len(Playlist) == 0):
+                print("Danh sách phát hiện đang trống!")
+                continue
+
+            print("--- SẮP XẾP VÀ TRÍCH XUẤT DANH SÁCH ---")
+            print("1. Sắp xếp danh sách phát theo bảng chữ cái A-Z")
+            print("2. Hiển thị 3 bài hát đầu tiên")
+            menu_sort = input("Nhập lựa chọn: ").strip()
+
+            match menu_sort:
+                case "1":
+                    Playlist.sort()
+
+                    print("Danh sách sau khi sắp xếp")
+                    for index, song in enumerate(Playlist, start=1):
+                        print(f"{index}. {song}")
+                    print()
+                case "2":
+                    print("3 bài hát đầu tiên")
+
+                    for index, song in enumerate(Playlist[:3], start=1):
+                        print(f"{index}. {song}")
+                case _:
+                    print("Lựa chọn không hợp lệ, vui lòng nhập số nguyên")
         case '5':
             print('Cảm ơn bạn đã sử dụng chương trình !')
-            break
         case _ :
-            print('Lựa chọn không hợp lệ, vui lòng nhập số nguyên')
-
-                                       
+            print('Vui lòng nhập lại')                    
